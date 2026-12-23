@@ -4,7 +4,14 @@ import { db } from '@/lib/db/client'
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
   const code = requestUrl.searchParams.get('code')
-  const next = requestUrl.searchParams.get('next') || '/'
+  const destination = new URL('/', requestUrl)
+  try {
+    const next = new URL(requestUrl.searchParams.get('next') || '/', requestUrl.origin)
+    if (next.origin === requestUrl.origin) {
+      destination.pathname = next.pathname
+      destination.search = next.search
+    }
+  } catch { /* Unreadable return paths go to the home page. */ }
 
   if (code) {
     const supabase = await db()
@@ -20,9 +27,12 @@ export async function GET(request: Request) {
       }, {
         onConflict: 'id'
       })
+      return NextResponse.redirect(destination)
     }
   }
 
-  // URL to redirect to after sign in process completes
-  return NextResponse.redirect(new URL(next, request.url))
+  const retry = new URL('/login', requestUrl)
+  retry.searchParams.set('error', 'signin')
+  retry.searchParams.set('next', destination.pathname + destination.search)
+  return NextResponse.redirect(retry)
 }

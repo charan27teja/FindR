@@ -1,0 +1,30 @@
+.entry {display:grid;grid-template-columns:1.08fr 1fr;min-height:100dvh;background:#fcf8ef;color:#161d2e}
+.entry-paper {padding:clamp(24px,4vw,76px);display:flex;flex-direction:column}
+.entry header {display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #17203d33;padding-bottom:20px}
+.entry header strong {font-weight:800;letter-spacing:-.07em;font-size:32px}
+.entry header span {font-size:15px;font-weight:550}
+.entry section {width:min(455px,100%);margin:auto;padding:48px 0}
+.entry h1 {font-size:clamp(54px,6vw,92px);font-weight:700;line-height:.98;letter-spacing:-.075em;margin:0 0 34px}
+.entry-switch {display:flex;gap:5px;background:#eae6db;border-radius:14px;padding:5px}
+.entry button {border-radius:10px;font-size:16px;min-height:50px;font-weight:600}
+.entry-switch button {flex:1}
+.entry button:focus-visible,.entry summary:focus-visible {outline:3px solid #1553d4;outline-offset:3px}
+.entry-switch [aria-pressed=true] {background:#fff;color:#113db1;box-shadow:0 2px 4px #161d2e14}
+.entry section p {color:#444e5f;font-size:17px;line-height:1.55;margin:22px 0}
+.entry .entry-google {display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#103bb3;color:white;padding:15px}
+.entry-google svg {border-radius:50%;background:white;padding:5px;width:28px;height:28px}
+.entry-google:hover {background:#092e98}
+.entry summary {cursor:pointer;font-weight:600;font-size:15px;margin-top:26px}
+.entry section p[role=alert] {color:#9a2300}
+.entry-art {background:url(/backpack.webp) center 65% / cover}
+@media(max-width:780px){
+.entry {display:flex;flex-direction:column}
+.entry-art {order:-1; min-height:clamp(160px,28vh,300px);background-position:50% 75%}
+.entry-paper {padding:20px 24px 36px}
+.entry section {padding:28px 0 0}
+.entry h1 {font-size:clamp(40px,12vw,62px);margin-bottom:24px}
+.entry header {padding-bottom:12px}
+.entry header strong {font-size:25px}
+.entry button {font-size:14px}
+.entry section p {font-size:16px;margin:16px 0}
+}

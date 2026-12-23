@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 
 const ICONS = [
@@ -120,7 +121,7 @@ export function LoadingScreen({
                         : 'opacity-0 scale-[0.9]'
                     }`}
                   >
-                    <img
+                    <Image unoptimized width={64} height={64}
                       src={icon.src}
                       alt={`${icon.name} Icon`}
                       className="w-full h-full object-contain brightness-0 invert"

@@ -27,7 +27,8 @@ export default async function OrgsPage({
 }) {
   // Called for the side effect: it redirects a signed-out visitor to /login.
   await requireUser();
-  const { intent = "search", q = "", error } = await searchParams;
+  const { intent = "search", q: term = "", error } = await searchParams;
+  const q = term.trim();
 
   const supabase = await db();
   const orgColumns = "id,name,slug,type";
@@ -78,6 +79,7 @@ export default async function OrgsPage({
 
   return (
     <OrgListClient
+      key={q}
       orgs={orgList}
       intent={intent}
       initialQuery={q}

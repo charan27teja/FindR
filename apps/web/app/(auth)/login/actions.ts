@@ -37,7 +37,7 @@ export async function signInWithGoogle(next: string = "/") {
   const supabase = await db();
   const origin = await requestOrigin();
 
-  const { data, error } = await supabase.auth.signInWithOAuth({
+  const { data } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
       redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
@@ -48,7 +48,5 @@ export async function signInWithGoogle(next: string = "/") {
     redirect(data.url);
   }
 
-  if (error) {
-    throw new Error(error.message);
-  }
+  return { failed: true };
 }

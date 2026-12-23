@@ -11,5 +11,8 @@
     "test": "node --test \"apps/web/**/*.test.ts\"",
     "lint": "npm run lint -w web",
     "typecheck": "tsc --noEmit -p apps/web/tsconfig.json"
+  },
+  "devDependencies": {
+    "next": "15.5.23"
   }
 }

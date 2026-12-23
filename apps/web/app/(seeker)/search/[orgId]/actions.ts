@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { FoundItemFields } from "@findr/shared";
 import { db } from "@/lib/db/client";
 import { serviceDb, SIGNED_URL_TTL_SECONDS } from "@/lib/db/service";

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useTransition } from 'react';
+import React, { createContext, useContext, useState, useTransition } from 'react';
 import { LoadingScreen } from './LoadingScreen';
 
 interface LoadingContextType {
@@ -11,18 +11,10 @@ interface LoadingContextType {
 
 const LoadingContext = createContext<LoadingContextType | null>(null);
 
-/** Long enough for the wordmark to read and the reel to turn once. */
-const INTRO_MS = 3000;
-
-
 export function LoadingProvider({ children }: { children: React.ReactNode }) {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startReactTransition] = useTransition();
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), INTRO_MS);
-    return () => clearTimeout(timer);
-  }, []);
 
   const startTransition = (fn: () => Promise<void> | void) => {
     setIsLoading(true);
@@ -38,7 +30,7 @@ export function LoadingProvider({ children }: { children: React.ReactNode }) {
   return (
     <LoadingContext.Provider value={{ setIsLoading, startTransition, isPending }}>
       {children}
-      <LoadingScreen isLoading={isLoading || isPending} />
+      {(isLoading || isPending) && <LoadingScreen intro={false} />}
     </LoadingContext.Provider>
   );
 }

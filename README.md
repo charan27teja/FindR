@@ -1,47 +1,36 @@
 # FindR
 
-Welcome to FindR, a professional multiple tenant lost and found platform designed to streamline item intake and secure claiming processes.
+A student remembers losing a red backpack at a festival. They know the festival name but have no idea which office has the bag. FindR lets them search by event, describe the backpack and answer a question about a detail the desk kept private.
 
-Deployed in-beta version: https://findr-web-five.vercel.app/
+![FindR on desktop and mobile with an illustrated backpack and separate options for lost and found items](docs/preview.webp)
 
-## Project Overview
+[Desktop](docs/desktop.webp) · [Mobile](docs/mobile.webp)
 
-FindR simplifies the process of managing lost items across various organizations. By leveraging advanced artificial intelligence and vision models, the application allows staff members to photograph found items, automatically filling in descriptive attributes and saving valuable time.
+[Hosted beta](https://findr-web-five.vercel.app/) · [Project requirements](FindR_requirement.md)
 
-Seekers can search for their lost belongings using plain language descriptions. The platform matches these descriptions against our securely stored database, presenting potential matches while strictly preserving the privacy of sensitive item details. 
+## Two ways to start
 
-To claim an item, seekers must answer automatically generated verification questions based on private attributes of the item. This ensures that only the rightful owners can claim their belongings. Upon successful verification, the platform facilitates a secure in person handover process with an append only audit trail.
+- **I lost an item** leads to a place or event search. Describe what went missing and check possible matches. Keep a distinctive detail, like the keychain on a zip, for the claim.
+- **I found an item** opens the reporting flow for the selected place. Tell staff where you found it and where you handed it in. Leave personal details off public descriptions.
 
-## Key Features
+Google sign-in carries your choice through to the next page. Typing narrows the places already on screen. Press **Search** to look beyond that list, including events whose names differ from the organisation running them.
 
-* **Rapid Intake**
-  Staff can catalog items in under fifteen seconds using automated computer vision.
+Staff can catalogue a find from a photo, review a claim and record the handover. The launch screen above is from this branch. The hosted beta may look different.
 
-* **Secure Verification**
-  Claimants are challenged with specific questions generated from private item details, ensuring secure verification.
+## Local setup
 
-* **Privacy First Architecture**
-  Sensitive item details and unredacted images are strictly guarded and never exposed to unverified users.
+Use Node.js 22.18 or newer. From the repository root, run `npm ci`. Copy [.env.example](.env.example) to `apps/web/.env.local` and fill in the settings for your development services.
 
-* **Multiple Tenant Support**
-  A single codebase and database efficiently serve multiple distinct organizations, maintaining strict data isolation.
+1. Connect a development Supabase project with the [migrations](supabase/migrations) applied. Keep the service role key on the server.
+2. Enable Google sign-in in Supabase and allow the local return path `http://localhost:8000/auth/callback` with its query parameters. Set the site URL to `http://localhost:8000`.
+3. Configure the model provider and admin settings for the flows you want to run. Use sample items for local testing.
+4. Run `npm run dev` and open [localhost:8000/login](http://localhost:8000/login).
 
-## Getting Started
+## Checks
 
-To run the project locally, please follow the steps below. We appreciate your interest in our platform.
-
-1. Install all required dependencies.
-2. Start the database environment locally or point it to a cloud project.
-3. Reset the database to apply migrations and seed data.
-4. Copy the environment variables template and provide your specific credentials.
-5. Start the development server.
-
-## Code Quality and Checks
-
-We maintain high standards for code quality. Please utilize the available testing and linting commands to ensure your contributions meet our project guidelines.
-
-* Run the test suite to verify data privacy constraints and core functionality.
-* Run the linter to ensure code style consistency.
-* Run type checking to validate code integrity.
-
-Thank you for contributing to FindR. We kindly request that you review the engineering requirements document for comprehensive technical specifications before making any changes.
+~~~sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+~~~

@@ -2,6 +2,9 @@ import React from 'react';
 import { serviceDb } from '@/lib/db/service';
 import { AdminClientPage } from './AdminClientPage.tsx';
 
+// Membership and contact details belong to the current request, never a static build.
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Admin Dashboard - FindR',
 };
